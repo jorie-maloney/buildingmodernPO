@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quest Program Office — Overview v0.6</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&family=Nunito+Sans:ital,wght@1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark-blue: #14215c;
+    --medium-blue: #0a8cbf;
+    --midnight-blue: #0a0e21;
+    --lime: #a9bf04;
+    --orange: #ff4e00;
+    --bright-blue: #5ad2ee;
+    --bright-lime: #d7f20c;
+    --yellow: #f7cf1a;
+    --gray: #7b7c81;
+    --light-gray: #e6e7e8;
+    --white: #ffffff;
+    --black: #000000;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: var(--midnight-blue);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,14,33,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(10,140,191,0.2);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-subtitle {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--medium-blue);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--bright-blue); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 80px 80px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(10,140,191,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(169,191,4,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 80% at 90% 10%, rgba(20,33,92,0.4) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(10,140,191,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,140,191,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 70%);
+  }
+
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-line {
+    position: absolute;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--medium-blue), transparent);
+    animation: lineSweep 6s ease-in-out infinite;
+    opacity: 0;
+  }
+
+  .hero-line:nth-child(1) { top: 25%; width: 40%; left: -40%; animation-delay: 0s; }
+  .hero-line:nth-child(2) { top: 45%; width: 60%; left: -60%; animation-delay: 1.5s; }
+  .hero-line:nth-child(3) { top: 65%; width: 30%; left: -30%; animation-delay: 3s; }
+  .hero-line:nth-child(4) { top: 75%; width: 50%; left: -50%; animation-delay: 4.5s; }
+
+  @keyframes lineSweep {
+    0% { left: -60%; opacity: 0; }
+    20% { opacity: 0.6; }
+    80% { opacity: 0.3; }
+    100% { left: 110%; opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--medium-blue);
+    margin-bottom: 32px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: var(--medium-blue);
+  }
+
+  .hero-title {
+    font-size: clamp(36px, 4.2vw, 62px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+
+  .hero-title .accent { color: var(--medium-blue); }
+  .hero-title .accent-lime { color: var(--lime); }
+
+  .hero-summary {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+    max-width: 640px;
+    margin-bottom: 48px;
+  }
+
+  .hero-pillars {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .hero-pillar {
+    background: rgba(10,140,191,0.08);
+    border: 1px solid rgba(10,140,191,0.2);
+    border-radius: 8px;
+    padding: 20px 24px;
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .hero-pillar-num {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--medium-blue);
+    margin-bottom: 8px;
+  }
+
+  .hero-pillar-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .hero-pillar-body {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 80px;
+    position: relative;
+  }
+
+  section:nth-child(even) {
+    background: rgba(255,255,255,0.015);
+  }
+
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--medium-blue);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .section-intro {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    max-width: 680px;
+    margin-bottom: 56px;
+  }
+
+  /* THEN VS NOW */
+  .then-now-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 48px;
+    table-layout: fixed;
+  }
+
+  .then-now-table thead tr th {
+    padding: 16px 28px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: left;
+    width: 50%;
+  }
+
+  .then-now-table thead th.then-header {
+    background: rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.4);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    border-right: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .then-now-table thead th.now-header {
+    background: rgba(10,140,191,0.08);
+    color: var(--medium-blue);
+    border-bottom: 1px solid rgba(10,140,191,0.15);
+  }
+
+  .then-now-table tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .then-now-table tbody tr:last-child { border-bottom: none; }
+
+  .then-now-table tbody tr:hover td {
+    background: rgba(10,140,191,0.04);
+  }
+
+  .then-now-table td {
+    padding: 14px 28px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    vertical-align: middle;
+  }
+
+  .then-now-table td.then-cell {
+    color: rgba(255,255,255,0.35);
+    border-right: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .then-now-table td.now-cell {
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* TEAM */
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+
+  .team-pm-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .team-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 28px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .team-card:hover {
+    border-color: rgba(10,140,191,0.3);
+    background: rgba(10,140,191,0.04);
+  }
+
+  .team-card.director {
+    border-color: rgba(10,140,191,0.25);
+    background: rgba(10,140,191,0.06);
+  }
+
+  .team-name {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 6px;
+  }
+
+  .team-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.3px;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    text-transform: none;
+  }
+
+  .team-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+
+  /* DOMAINS */
+  .domains-intro {
+    background: rgba(10,140,191,0.06);
+    border: 1px solid rgba(10,140,191,0.15);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 40px;
+  }
+
+  .domains-intro p {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .domains-intro p:last-child { margin-bottom: 0; }
+
+  .state-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .state-pill {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .domains-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .domain-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .domain-card:hover { border-color: rgba(10,140,191,0.25); }
+
+  .domain-header {
+    padding: 24px 24px 0;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .domain-num {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--medium-blue);
+    margin-bottom: 8px;
+  }
+
+  .domain-name {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .domain-owner {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+
+  .domain-standard {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.55;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .domain-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .domain-toggle-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    transition: color 0.2s;
+  }
+
+  .domain-toggle:hover .domain-toggle-label { color: var(--medium-blue); }
+
+  .domain-toggle-icon {
+    width: 20px;
+    height: 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s, border-color 0.2s, background 0.2s;
+    flex-shrink: 0;
+  }
+
+  .domain-toggle-icon svg {
+    width: 10px;
+    height: 10px;
+    fill: none;
+    stroke: rgba(255,255,255,0.4);
+    stroke-width: 2;
+    transition: stroke 0.2s;
+  }
+
+  .domain-card.expanded .domain-toggle-icon {
+    transform: rotate(180deg);
+    border-color: rgba(10,140,191,0.4);
+    background: rgba(10,140,191,0.1);
+  }
+
+  .domain-card.expanded .domain-toggle-icon svg { stroke: var(--bright-blue); }
+
+  .domain-detail {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .domain-card.expanded .domain-detail { display: block; }
+
+  .detail-section {
+    margin-top: 18px;
+  }
+
+  .detail-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--medium-blue);
+    margin-bottom: 10px;
+  }
+
+  .signal-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .signal-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .signal-state-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    min-width: 110px;
+    width: 110px;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .signal-text {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.55;
+  }
+
+  .rag-row {
+    display: flex;
+    gap: 8px;
+    flex-direction: column;
+  }
+
+  .rag-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+  }
+
+  .rag-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  .rag-dot.green { background: var(--green); }
+  .rag-dot.amber { background: var(--amber); }
+  .rag-dot.red { background: var(--red); }
+
+  /* EXEC MAP */
+  .exec-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+
+  .exec-table th {
+    background: rgba(10,140,191,0.1);
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--medium-blue);
+    border-bottom: 1px solid rgba(10,140,191,0.2);
+  }
+
+  .exec-table td {
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 400;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+  }
+
+  .exec-table tr:last-child td { border-bottom: none; }
+  .exec-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .exec-domain { font-weight: 700; }
+  .exec-quest { color: rgba(255,255,255,0.7); }
+  .exec-note { font-size: 11px; color: rgba(255,255,255,0.35); font-weight: 300; }
+
+  .interim-badge {
+    display: inline-block;
+    background: rgba(245,158,11,0.15);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* LIFECYCLE */
+  .lifecycle-states {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .lifecycle-state {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 28px 32px;
+    display: grid;
+    grid-template-columns: 200px 1fr 220px;
+    gap: 32px;
+    align-items: start;
+    transition: border-color 0.2s;
+  }
+
+  .lifecycle-state:hover { border-color: rgba(10,140,191,0.2); }
+
+  .lifecycle-state-left {}
+
+  .lifecycle-state-num {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--medium-blue);
+    margin-bottom: 6px;
+  }
+
+  .lifecycle-state-name {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .lifecycle-state-sub {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.4);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .lifecycle-state-body {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+  }
+
+  .lifecycle-state-right {
+    background: rgba(10,140,191,0.05);
+    border: 1px solid rgba(10,140,191,0.1);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .lifecycle-focus-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 8px;
+  }
+
+  .lifecycle-focus-domains {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--bright-blue);
+    margin-bottom: 12px;
+  }
+
+  .lifecycle-risk-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 6px;
+  }
+
+  .lifecycle-risk {
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  /* SERVICE MODEL */
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .service-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 28px;
+  }
+
+  .service-audience {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--medium-blue);
+    margin-bottom: 6px;
+  }
+
+  .service-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .service-names {
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.35);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+
+  .service-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .service-items li {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.55;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .service-items li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--medium-blue);
+    font-size: 11px;
+  }
+
+  .service-need {
+    background: rgba(10,140,191,0.06);
+    border: 1px solid rgba(10,140,191,0.15);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.55;
+  }
+
+  .service-need-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--medium-blue);
+    margin-bottom: 5px;
+  }
+
+  .not-do-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 20px;
+  }
+
+  .not-do-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+
+  .not-do-body {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  /* PRINCIPLES */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .principle-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 28px;
+    transition: border-color 0.2s;
+  }
+
+  .principle-card:hover { border-color: rgba(10,140,191,0.2); }
+
+  .principle-num {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--medium-blue);
+    margin-bottom: 8px;
+  }
+
+  .principle-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .principle-body {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+
+  .principle-practice {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.6;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 12px;
+    font-style: italic;
+  }
+
+  .principle-practice strong {
+    font-weight: 600;
+    color: rgba(255,255,255,0.6);
+    font-style: normal;
+  }
+
+  /* MAXIM */
+  .maxim {
+    background: linear-gradient(135deg, rgba(10,140,191,0.1) 0%, rgba(20,33,92,0.2) 100%);
+    border: 1px solid rgba(10,140,191,0.2);
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .maxim-text {
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+
+  .maxim-sub {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+  }
+
+  /* REPORTING */
+  .report-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .report-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 28px;
+  }
+
+  .report-num {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--medium-blue);
+    margin-bottom: 6px;
+  }
+
+  .report-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .report-meta {
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.35);
+    font-style: italic;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .report-body {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.65;
+  }
+
+  /* FADE IN */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .stagger > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .stagger.visible > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.05s; }
+  .stagger.visible > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
+  .stagger.visible > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.15s; }
+  .stagger.visible > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
+  .stagger.visible > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.25s; }
+  .stagger.visible > *:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: 0.3s; }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 80px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-mark {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  .footer-date {
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.2);
+  }
+
+  @media (max-width: 900px) {
+    section { padding: 60px 32px; }
+    .hero { padding: 100px 32px 60px; }
+    .domains-grid { grid-template-columns: 1fr; }
+    .service-grid { grid-template-columns: 1fr; }
+    .principles-grid { grid-template-columns: 1fr; }
+    .report-cards { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    .lifecycle-state { grid-template-columns: 1fr; }
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    footer { padding: 32px; flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-subtitle">Quest Program Office</div>
+  <ul class="nav-links">
+    <li><a href="#purpose">Purpose</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#domains">Domains</a></li>
+    <li><a href="#lifecycle">Lifecycle</a></li>
+    <li><a href="#service">Service Model</a></li>
+    <li><a href="#principles">Principles</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="purpose">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-lines">
+    <div class="hero-line"></div>
+    <div class="hero-line"></div>
+    <div class="hero-line"></div>
+    <div class="hero-line"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Program Office — Overview v0.6</div>
+    <h1 class="hero-title">
+      Strategy becomes <span class="accent">execution.</span><br>
+      Execution delivers <span class="accent-lime">outcomes.</span>
+    </h1>
+    <p class="hero-summary">
+      The Program Office ensures the product organization is operating the way leadership intends — and that the right people can see it at any moment. Not a gate. Not a project tracker. The function that makes the invisible visible.
+    </p>
+    <div class="hero-pillars">
+      <div class="hero-pillar">
+        <div class="hero-pillar-num">01</div>
+        <div class="hero-pillar-title">Carry the Standards</div>
+        <div class="hero-pillar-body">Six domains. Defined by leadership. Held by us. Read as continuous signals.</div>
+      </div>
+      <div class="hero-pillar">
+        <div class="hero-pillar-num">02</div>
+        <div class="hero-pillar-title">Extend Leadership Capacity</div>
+        <div class="hero-pillar-body">Program managers extend the PM's reach. Not task tracking — making the right work happen and land.</div>
+      </div>
+      <div class="hero-pillar">
+        <div class="hero-pillar-num">03</div>
+        <div class="hero-pillar-title">Make the Invisible Visible</div>
+        <div class="hero-pillar-body">Risks no one is naming. Dependencies no one owns. Patterns only visible across the full portfolio.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THEN VS NOW -->
+<section>
+  <div class="section-eyebrow">Context</div>
+  <h2 class="section-title fade-in">Then vs Now.</h2>
+  <p class="section-intro fade-in">Traditional program management was built for predictability and discrete projects. We're operating at startup pace with enterprise complexity. That requires a different model.</p>
+
+  <table class="then-now-table fade-in">
+    <thead>
+      <tr>
+        <th class="then-header">Then</th>
+        <th class="now-header">Now</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="then-cell">Built for predictability</td><td class="now-cell">Built for pace and scale</td></tr>
+      <tr><td class="then-cell">Managed discrete projects</td><td class="now-cell">Holds a continuous body of work</td></tr>
+      <tr><td class="then-cell">Tracked tasks and milestones</td><td class="now-cell">Tracks health and momentum</td></tr>
+      <tr><td class="then-cell">Reported on what happened</td><td class="now-cell">Surfaces what's coming</td></tr>
+      <tr><td class="then-cell">Assigned to an initiative</td><td class="now-cell">Aligned to a function and its owner</td></tr>
+      <tr><td class="then-cell">Dissolved when the project ended</td><td class="now-cell">Always on — the work never stops</td></tr>
+      <tr><td class="then-cell">Measured success by delivery</td><td class="now-cell">Measures success by outcomes that land</td></tr>
+      <tr><td class="then-cell">Added process</td><td class="now-cell">Removes friction</td></tr>
+      <tr><td class="then-cell">One program manager per project</td><td class="now-cell">One program manager per platform — across everything</td></tr>
+      <tr><td class="then-cell">The PM reported in. Success = shipped.</td><td class="now-cell">The program manager extends the PM's reach. Success = landed.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="maxim fade-in">
+    <div class="maxim-sub" style="font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--medium-blue); margin-bottom:12px;">Reality</div>
+    <div class="maxim-text">Startup pace. Enterprise complexity. The right structure makes both possible.</div>
+    <div class="maxim-sub" style="margin-top:12px;">Two platform organizations, hundreds of products, and every function looking to product for answers simultaneously.</div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-eyebrow">How We're Organized</div>
+  <h2 class="section-title fade-in">Stewardship at scale. Decisions enabled. The big picture held.</h2>
+  <p class="section-intro fade-in">The Program Office sits within the product organization — not above it, not beside it. Each lane is distinct. The level is the same.</p>
+
+  <div class="team-grid stagger">
+    <div class="team-card director">
+      <div class="team-name">Brooke Watson</div>
+      <div class="team-title">Program Office Director — Delivery Governance & Commercial Execution</div>
+      <div class="team-desc">Owns the model. Owns the executive-level view. Owns the roll-up across all three lanes. The name behind the standards when they get tested.</div>
+    </div>
+    <div class="team-pm-row">
+      <div class="team-card">
+        <div class="team-name">Jorie Maloney</div>
+        <div class="team-title">Portfolio Program Manager — Intake Governance + Cross-Platform Readiness</div>
+        <div class="team-desc">Owns the pre-roadmap evaluation process — how work enters the portfolio, gets assessed, and gets assigned. Holds cross-functional orchestration for initiatives that don't live cleanly inside one platform.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-name">Sally Gonzalez</div>
+        <div class="team-title">Platform Program Manager — Identity Solutions Product Suite</div>
+        <div class="team-desc">Holds all six signals across the IS platform. Faces off with IS product directors and their teams. Reads signals continuously — not just at transition moments.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-name">Danielle Betz</div>
+        <div class="team-title">Platform Program Manager — Data Solutions Product Suite</div>
+        <div class="team-desc">Holds all six signals across the DS platform. Faces off with DS product directors and their teams. Reads signals continuously — not just at transition moments.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="maxim fade-in" style="text-align: left; padding: 28px 32px;">
+    <div style="font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.6); line-height: 1.7;">Accountability stays with the owner — always. The program office holds the visibility. The owner holds the outcome.</div>
+  </div>
+</section>
+
+<!-- DOMAINS -->
+<section id="domains">
+  <div class="section-eyebrow">Domains, Standards & Signals</div>
+  <h2 class="section-title fade-in">Six domains. Six standards. One continuous read.</h2>
+  <p class="section-intro fade-in">Every piece of work maps to a domain. Every domain has a standard — what leadership expects to be true. Every standard is read as a continuous signal. Click any domain to see the double click.</p>
+
+  <div class="domains-intro fade-in">
+    <p>The program office organizes by domain, holds the standard, and reads the signal in whichever state the product or feature is in.</p>
+  </div>
+
+  <div class="domains-grid stagger">
+
+    <!-- ROADMAP -->
+    <div class="domain-card" id="domain-roadmap">
+      <div class="domain-header" onclick="toggleDomain('domain-roadmap')">
+        <div class="domain-num">01 — Domain</div>
+        <div class="domain-name">Roadmap</div>
+        <div class="domain-owner">Executive Owner: CPTO</div>
+        <div class="domain-standard">We know what we're building, why, and in what order — and the org is ready when we ship.</div>
+      </div>
+      <div class="domain-toggle" onclick="toggleDomain('domain-roadmap')">
+        <span class="domain-toggle-label">Double click</span>
+        <div class="domain-toggle-icon">
+          <svg viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3"/></svg>
+        </div>
+      </div>
+      <div class="domain-detail">
+        <div class="detail-section">
+          <div class="detail-label">Signal reads by state</div>
+          <div class="signal-rows">
+            <div class="signal-row"><span class="signal-state-tag">Discover</span><span class="signal-text">Customer problem and ICP defined. Strategic alignment confirmed. Canvas initiated. Capacity impact understood.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Build & Launch</span><span class="signal-text">Prioritization decisions documented. Launch readiness tracked. Intake mechanism active. Dependent functions informed.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Steady State</span><span class="signal-text">Roadmap current — not gone dark. Decision velocity maintained. Reprioritization communicated when it happens.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Sunset</span><span class="signal-text">Retirement pathway defined. Replacement positioning documented. Feature parity gaps managed.</span></div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">Signal status</div>
+          <div class="rag-row">
+            <div class="rag-item"><div class="rag-dot green"></div>Current roadmap, named intake mechanism, decisions documented, launch readiness tracked.</div>
+            <div class="rag-item"><div class="rag-dot amber"></div>Roadmap not updated in 30+ days, intake ad hoc, decisions stalling without a named owner.</div>
+            <div class="rag-item"><div class="rag-dot red"></div>No current roadmap, no intake process, decisions not being made, org blindsided at launch.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DELIVERY -->
+    <div class="domain-card" id="domain-delivery">
+      <div class="domain-header" onclick="toggleDomain('domain-delivery')">
+        <div class="domain-num">02 — Domain</div>
+        <div class="domain-name">Delivery</div>
+        <div class="domain-owner">Executive Owner: CPTO / CTO</div>
+        <div class="domain-standard">We can build what we've committed to — and we're building it well.</div>
+      </div>
+      <div class="domain-toggle" onclick="toggleDomain('domain-delivery')">
+        <span class="domain-toggle-label">Double click</span>
+        <div class="domain-toggle-icon">
+          <svg viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3"/></svg>
+        </div>
+      </div>
+      <div class="domain-detail">
+        <div class="detail-section">
+          <div class="detail-label">Signal reads by state</div>
+          <div class="signal-rows">
+            <div class="signal-row"><span class="signal-state-tag">Discover</span><span class="signal-text">High level system impacts identified. Integration requirements understood. No known constraints that would block commitment.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Build & Launch</span><span class="signal-text">Engineering progress visible. Blockers named early. Architecture and quality standards met. Enterprise systems ready to sustain launch.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Steady State</span><span class="signal-text">No hidden technical debt accumulating. Platform stable. Infrastructure sustaining customer usage without degradation.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Sunset</span><span class="signal-text">Technical dependencies mapped and resolved. No orphaned capabilities, APIs, or client configurations remaining.</span></div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">Signal status</div>
+          <div class="rag-row">
+            <div class="rag-item"><div class="rag-dot green"></div>Delivery progress visible, blockers surfaced early, capacity understood, standards maintained.</div>
+            <div class="rag-item"><div class="rag-dot amber"></div>Progress unclear, blockers emerging late, capacity signals absent, tradeoffs being made silently.</div>
+            <div class="rag-item"><div class="rag-dot red"></div>Delivery off track with no recovery plan, blockers unresolved, commitments at risk, standards bypassed.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMERCIAL -->
+    <div class="domain-card" id="domain-commercial">
+      <div class="domain-header" onclick="toggleDomain('domain-commercial')">
+        <div class="domain-num">03 — Domain</div>
+        <div class="domain-name">Commercial</div>
+        <div class="domain-owner">Executive Owner: CRO / CCO</div>
+        <div class="domain-standard">Sales, renewals, and partners have what they need from product to do their jobs — at every stage of the product lifecycle.</div>
+      </div>
+      <div class="domain-toggle" onclick="toggleDomain('domain-commercial')">
+        <span class="domain-toggle-label">Double click</span>
+        <div class="domain-toggle-icon">
+          <svg viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3"/></svg>
+        </div>
+      </div>
+      <div class="domain-detail">
+        <div class="detail-section">
+          <div class="detail-label">Signal reads by state</div>
+          <div class="signal-rows">
+            <div class="signal-row"><span class="signal-state-tag">Discover</span><span class="signal-text">Value proposition supports monetization. Revenue model and pricing logic defined at a first pass. GTM commitment confirmed. Customer continuity implications surfaced.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Build & Launch</span><span class="signal-text">Sales enabled with accurate positioning before GA. Onboarding playbooks defined. Service capacity confirmed. Support model staffed.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Steady State</span><span class="signal-text">Renewal pipeline health. Sales team confidence — can they still sell it accurately. Quote-to-cash operational. Partner readiness current.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Sunset</span><span class="signal-text">Client transition plans defined. Account managers aligned on retention strategy. Revenue treatment understood. Partner communications coordinated.</span></div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">Signal status</div>
+          <div class="rag-row">
+            <div class="rag-item"><div class="rag-dot green"></div>Sales enabled, renewals proactively managed, onboarding playbooks current, partner readiness confirmed.</div>
+            <div class="rag-item"><div class="rag-dot amber"></div>Enablement lagging, renewals reactive, onboarding unclear, partner readiness assumed not confirmed.</div>
+            <div class="rag-item"><div class="rag-dot red"></div>Sales team can't sell confidently, renewals team flying blind, no onboarding plan, partners misrepresenting the product.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARKETING -->
+    <div class="domain-card" id="domain-marketing">
+      <div class="domain-header" onclick="toggleDomain('domain-marketing')">
+        <div class="domain-num">04 — Domain</div>
+        <div class="domain-name">Marketing</div>
+        <div class="domain-owner">Executive Owner: CMO</div>
+        <div class="domain-standard">The market knows what we build, understands why it matters, and demand is growing in the right direction.</div>
+      </div>
+      <div class="domain-toggle" onclick="toggleDomain('domain-marketing')">
+        <span class="domain-toggle-label">Double click</span>
+        <div class="domain-toggle-icon">
+          <svg viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3"/></svg>
+        </div>
+      </div>
+      <div class="domain-detail">
+        <div class="detail-section">
+          <div class="detail-label">Signal reads by state</div>
+          <div class="signal-rows">
+            <div class="signal-row"><span class="signal-state-tag">Discover</span><span class="signal-text">Value narrative clear enough to test externally. Differentiation articulated. Messaging hypotheses defined. No brand conflicts.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Build & Launch</span><span class="signal-text">Campaign strategy aligned to ICP. Launch sequencing supports sales readiness — not just calendar targets. Pipeline targets defined. Messaging credible and supportable.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Steady State</span><span class="signal-text">Demand generation active and accurately targeted. Brand narrative current in market-facing materials. Thought leadership current. Lead routing reflects active portfolio.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Sunset</span><span class="signal-text">Legacy references removed. Campaigns retired or redirected. Lead routing updated. No outdated messaging remaining in market-facing materials.</span></div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">Signal status</div>
+          <div class="rag-row">
+            <div class="rag-item"><div class="rag-dot green"></div>Market narrative current and accurate, demand generation active and targeted, launch marketing coordinated with product readiness, sunset cleanup complete.</div>
+            <div class="rag-item"><div class="rag-dot amber"></div>Narrative drifting from product reality, demand generation on autopilot, launch marketing starting late, legacy references in market.</div>
+            <div class="rag-item"><div class="rag-dot red"></div>Market narrative misaligned, demand generation absent or misdirected, launch without marketing activation, product retired but still in market materials.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOMER -->
+    <div class="domain-card" id="domain-customer">
+      <div class="domain-header" onclick="toggleDomain('domain-customer')">
+        <div class="domain-num">05 — Domain</div>
+        <div class="domain-name">Customer</div>
+        <div class="domain-owner">Executive Owner: CCO</div>
+        <div class="domain-standard">Customers are succeeding with the product, we are hearing them, and demand is growing.</div>
+      </div>
+      <div class="domain-toggle" onclick="toggleDomain('domain-customer')">
+        <span class="domain-toggle-label">Double click</span>
+        <div class="domain-toggle-icon">
+          <svg viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3"/></svg>
+        </div>
+      </div>
+      <div class="domain-detail">
+        <div class="detail-section">
+          <div class="detail-label">Signal reads by state</div>
+          <div class="signal-rows">
+            <div class="signal-row"><span class="signal-state-tag">Discover</span><span class="signal-text">VoC input validating the opportunity. Customer problem clearly defined. Early demand signals evident. ICP defined well enough to inform early positioning.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Build & Launch</span><span class="signal-text">ICP and use cases clearly defined. Success KPIs established for adoption, usage, and performance. VoC informing prioritization.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Steady State</span><span class="signal-text">CSAT and NPS trends. Support case volume and themes — is something quietly breaking. Adoption signals. Customer satisfaction holding or improving.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Sunset</span><span class="signal-text">Customer communications coordinated. Migration support confirmed. Customers understand what's changing and what their path forward is.</span></div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">Signal status</div>
+          <div class="rag-row">
+            <div class="rag-item"><div class="rag-dot green"></div>Active VoC mechanism, support themes reviewed regularly, adoption signals visible and acted on, satisfaction holding, sunset transition path clear.</div>
+            <div class="rag-item"><div class="rag-dot amber"></div>VoC ad hoc, support themes not being reviewed, adoption unclear, satisfaction declining without a named response.</div>
+            <div class="rag-item"><div class="rag-dot red"></div>No customer input loop, support volume climbing with no PM awareness, adoption unknown, customers blindsided at sunset.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENTERPRISE OPERATIONS -->
+    <div class="domain-card" id="domain-ops">
+      <div class="domain-header" onclick="toggleDomain('domain-ops')">
+        <div class="domain-num">06 — Domain</div>
+        <div class="domain-name">Enterprise Operations</div>
+        <div class="domain-owner">Executive Owner: CFO / CIO</div>
+        <div class="domain-standard">The enterprise machinery is working. Systems, infrastructure, and operational foundations are stable, scalable, and ready to support what product is building, launching, and sustaining.</div>
+      </div>
+      <div class="domain-toggle" onclick="toggleDomain('domain-ops')">
+        <span class="domain-toggle-label">Double click</span>
+        <div class="domain-toggle-icon">
+          <svg viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3"/></svg>
+        </div>
+      </div>
+      <div class="domain-detail">
+        <div class="detail-section">
+          <div class="detail-label">Signal reads by state</div>
+          <div class="signal-rows">
+            <div class="signal-row"><span class="signal-state-tag">Discover</span><span class="signal-text">High level system impacts identified. Integration requirements understood. No known constraints that would block commitment. Financial implications visible.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Build & Launch</span><span class="signal-text">Enterprise systems configured and ready. Revenue recognition aligned. Security and operational controls in place. Infrastructure can sustain launch without destabilizing the enterprise.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Steady State</span><span class="signal-text">Platform stable. Infrastructure sustaining customer usage without degradation. Monitoring live. No hidden technical debt accumulating in the enterprise layer.</span></div>
+            <div class="signal-row"><span class="signal-state-tag">Sunset</span><span class="signal-text">Data pipelines retired. System dependencies resolved. Security reviewed. No enterprise constraints creating unintended disruption.</span></div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">Signal status</div>
+          <div class="rag-row">
+            <div class="rag-item"><div class="rag-dot green"></div>Enterprise systems engaged early, integration requirements understood, infrastructure stable, financial systems aligned, sunset cleanup deliberate and complete.</div>
+            <div class="rag-item"><div class="rag-dot amber"></div>Enterprise engagement late, system impacts surfacing during build, infrastructure showing signs of strain, financial alignment assumed not confirmed.</div>
+            <div class="rag-item"><div class="rag-dot red"></div>Enterprise constraints blocking development, infrastructure unstable, launch without system readiness confirmed, sunset leaving orphaned dependencies.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- LIFECYCLE -->
+<section id="lifecycle">
+  <div class="section-eyebrow">The Lifecycle</div>
+  <h2 class="section-title fade-in">Five states. Always calibrating.</h2>
+  <p class="section-intro fade-in">Every product and feature is in a state. The state determines what signals matter and how actively the program office shows up. There are no gates — only calibration.</p>
+
+  <div class="lifecycle-states stagger">
+    <div class="lifecycle-state">
+      <div class="lifecycle-state-left">
+        <div class="lifecycle-state-num">01 — State</div>
+        <div class="lifecycle-state-name">Intake / Scanning</div>
+        <div class="lifecycle-state-sub">Something has surfaced that might need a puzzle piece.</div>
+      </div>
+      <div class="lifecycle-state-body">
+        This is not a formal submission process. It is the program office paying attention. In every meeting, every report, every cross-functional conversation — the program office is scanning. When something surfaces that doesn't have a puzzle piece yet, the program office names it and starts lightweight discovery. There is a Monday form anyone can submit without a license. It is not required. It is not a gate. But if something comes through it, Jorie sees it immediately and it moves fast.
+        <br><br>
+        <strong style="color: rgba(255,255,255,0.8);">The product feedback loop is distinct from intake.</strong> VoC and market signal is the PM's funnel — it lives in the Customer domain signal. Something moves into portfolio intake when a decision has been made to commit resources. That's the moment it stops being a signal and starts being a puzzle piece.
+      </div>
+      <div class="lifecycle-state-right">
+        <div class="lifecycle-focus-label">No ID assigned yet</div>
+        <div class="lifecycle-focus-domains">Jorie owns triage</div>
+        <div class="lifecycle-risk-label">Output</div>
+        <div class="lifecycle-risk">A puzzle piece enters the portfolio with minimum viable context — or a conscious decision is made not to add it, and that decision is documented.</div>
+      </div>
+    </div>
+
+    <div class="lifecycle-state">
+      <div class="lifecycle-state-left">
+        <div class="lifecycle-state-num">02 — State</div>
+        <div class="lifecycle-state-name">Discover</div>
+        <div class="lifecycle-state-sub">Being validated before the org commits.</div>
+      </div>
+      <div class="lifecycle-state-body">
+        Discover is pre-roadmap commit. It ends when leadership says yes — this is going on the roadmap, resources are being committed. That boundary matters. Discover is not build. It is the work that earns the right to build. Is the customer problem clearly defined? Is there a commercial model — not assumed, actually defined? Does the canvas have enough context for leadership to inspect without a meeting?
+      </div>
+      <div class="lifecycle-state-right">
+        <div class="lifecycle-focus-label">Primary signals</div>
+        <div class="lifecycle-focus-domains">Roadmap + Commercial</div>
+        <div class="lifecycle-risk-label">Guarding against</div>
+        <div class="lifecycle-risk">Committing build resources before the why is clear, the what is scoped, and the org has a defensible commercial rationale.</div>
+      </div>
+    </div>
+
+    <div class="lifecycle-state">
+      <div class="lifecycle-state-left">
+        <div class="lifecycle-state-num">03 — State</div>
+        <div class="lifecycle-state-name">Build &amp; Launch</div>
+        <div class="lifecycle-state-sub">Committed, being built, releasing to market.</div>
+      </div>
+      <div class="lifecycle-state-body">
+        Build and launch are not sequential — they overlap. Continuous delivery means things ship incrementally. Cross-functional readiness — enablement, marketing activation, support preparation — starts during build, not after it. Is the org — not just engineering — ready when something ships? Are Sales, CS, Support, Marketing, Enablement, and Partner teams prepared before GA, not after?
+      </div>
+      <div class="lifecycle-state-right">
+        <div class="lifecycle-focus-label">Primary signals</div>
+        <div class="lifecycle-focus-domains">Delivery + Commercial</div>
+        <div class="lifecycle-risk-label">Guarding against</div>
+        <div class="lifecycle-risk">Engineering ships and the org finds out the week before. The build lands but nothing launches. Launch happens but nothing lands with customers.</div>
+      </div>
+    </div>
+
+    <div class="lifecycle-state">
+      <div class="lifecycle-state-left">
+        <div class="lifecycle-state-num">04 — State</div>
+        <div class="lifecycle-state-name">Steady State</div>
+        <div class="lifecycle-state-sub">Live and in the market. No active development or major transition.</div>
+      </div>
+      <div class="lifecycle-state-body">
+        This is where most of the portfolio lives most of the time — and where governance models historically go dark. Gates were designed for transitions. They have nothing to say about BAU. The program office keeps the signals on in Steady State. Quietly. Continuously. Without waiting for something to break. Features within a Steady State product may have their own puzzle pieces in Build & Launch or Discover — the Steady State read provides the context they sit inside.
+      </div>
+      <div class="lifecycle-state-right">
+        <div class="lifecycle-focus-label">Primary signals</div>
+        <div class="lifecycle-focus-domains">Customer + Commercial + Marketing</div>
+        <div class="lifecycle-risk-label">Guarding against</div>
+        <div class="lifecycle-risk">A product quietly degrading — support climbing, sales confidence dropping, renewals at risk — and nobody noticing until it becomes an ELT conversation.</div>
+      </div>
+    </div>
+
+    <div class="lifecycle-state">
+      <div class="lifecycle-state-left">
+        <div class="lifecycle-state-num">05 — State</div>
+        <div class="lifecycle-state-name">Sunset</div>
+        <div class="lifecycle-state-sub">The product is being retired or transitioned out.</div>
+      </div>
+      <div class="lifecycle-state-body">
+        Retirement gets as much coordination wrong as launch — just in the opposite direction. The program office treats Sunset as seriously as Build & Launch. Is the retirement pathway defined? Do customers have a clear supported transition path? Is legacy messaging being retired from market-facing materials as deliberately as the product itself? Have demand generation campaigns been updated or retired?
+      </div>
+      <div class="lifecycle-state-right">
+        <div class="lifecycle-focus-label">Primary signals</div>
+        <div class="lifecycle-focus-domains">Commercial + Delivery</div>
+        <div class="lifecycle-risk-label">Guarding against</div>
+        <div class="lifecycle-risk">Retirement treated as an engineering decision with no organizational coordination. Customers surprised. Revenue exposed. Legacy product still in market materials six months after EOL.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="maxim fade-in">
+    <div class="maxim-text">The lifecycle is not governance. It is calibration.</div>
+    <div class="maxim-sub">No gates. No approvals. No checklists that work must pass through before it can move. Just a program office that knows what state everything is in and reads the right signals for that state.</div>
+  </div>
+</section>
+
+<!-- SERVICE MODEL -->
+<section id="service">
+  <div class="section-eyebrow">Service Model</div>
+  <h2 class="section-title fade-in">What you can expect from us.</h2>
+  <p class="section-intro fade-in">The program office is not a mystery function. Every part of the organization should know exactly what to expect — and exactly what we need in return.</p>
+
+  <div class="service-grid stagger">
+    <div class="service-card">
+      <div class="service-audience">Product Leadership</div>
+      <div class="service-title">What CPTO leadership gets</div>
+      <div class="service-names"></div>
+      <ul class="service-items">
+        <li>A weekly health report — green, amber, red by domain, by platform. No noise. Just the picture.</li>
+        <li>A portfolio view that is current and inspectable at any moment. Drillable to the puzzle piece, canvas, and RAIDD log.</li>
+        <li>Early warning on what's at risk — before it becomes an ELT conversation.</li>
+        <li>A consistent story for executive leadership and the board — produced without heroics.</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-audience">Product Managers</div>
+      <div class="service-title">What PMs &amp; Product Directors get</div>
+      <div class="service-names"></div>
+      <ul class="service-items">
+        <li>A program manager who knows your world and holds the surface area you can't carry alone.</li>
+        <li>Coordination handled. The right functions engaged at the right time. Decisions that don't stall.</li>
+        <li>A canvas that captures what you know so you don't repeat it thirteen times to thirteen different people.</li>
+        <li>A program manager who shows up to cross-functional forums with your narrative ready.</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-audience">Supporting Functions</div>
+      <div class="service-title">What Sales, CS, Support &amp; others get</div>
+      <div class="service-names"></div>
+      <ul class="service-items">
+        <li>A single connection point into product. One program manager per platform who knows what's coming, when, and what you need to be ready.</li>
+        <li>Advance notice on what's launching — with enough lead time to actually prepare.</li>
+        <li>A place to surface what's not working — and confidence it will reach the right product owner.</li>
+        <li>A health signal on how product is showing up for your function.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="not-do-card fade-in">
+    <div class="not-do-title">Asked. Answered. Detailed — not complex.</div>
+    <div class="not-do-body">A documented decision. A binary flag. An acknowledgment that something isn't ready yet. These aren't bureaucracy — they're what stops the same question from being asked five times across five siloed groups. Clarity of who decided, what context existed, and when. So we don't relitigate what's already been resolved.</div>
+  </div>
+
+  <div class="not-do-card fade-in">
+    <div class="not-do-title">How we show up</div>
+    <div class="not-do-body">We hold the view — we enable the outcomes. Accountability stays with the initiative owner. Always. Decisions to deviate from the standard sit with the functional leadership. We add structure where it creates clarity — not where it creates overhead.</div>
+  </div>
+</section>
+
+<!-- HOW WE REPORT -->
+<section>
+  <div class="section-eyebrow">How We Report</div>
+  <h2 class="section-title fade-in">Three reports. Three audiences. One source of truth.</h2>
+  <p class="section-intro fade-in">If the portfolio is current, the report is already written. Status is not assembled — it is generated from a source of truth maintained continuously.</p>
+
+  <div class="domains-intro fade-in" style="margin-bottom: 40px;">
+    <p style="margin-bottom: 0;">Monday is the source of truth. These three reports are defined deliverables — but clean data in Monday unlocks unlimited self-service views, filters, and dashboards for any audience at any moment. The reports don't replace that capability. They're the defined cadence on top of it.</p>
+  </div>
+
+  <div class="report-cards stagger">
+    <div class="report-card">
+      <div class="report-num">01 — Report</div>
+      <div class="report-title">Program Manager View</div>
+      <div class="report-meta">Audience: Sally, Danielle, Jorie — Cadence: Continuous — Format: Portfolio board</div>
+      <div class="report-body">The working view. Every puzzle piece on the platform. Full metadata visible. Signals read by domain. RAIDD Board open items visible. Anything not updated in 14+ days surfaced automatically. This is not a report that gets produced — it is the state of the portfolio at any moment.</div>
+    </div>
+    <div class="report-card">
+      <div class="report-num">02 — Report</div>
+      <div class="report-title">Platform Health Report</div>
+      <div class="report-meta">Audience: Rakesh, Bharath, Brooke — Cadence: Weekly — Format: One-pager via Claude</div>
+      <div class="report-body">The platform-level read. Signal by domain. What's green, amber, red — and why. What moved this week. What needs attention. What's coming. Pulled from the One-Liner field on the Portfolio Board — not written fresh each week. If it requires explanation, it isn't finished.</div>
+    </div>
+    <div class="report-card">
+      <div class="report-num">03 — Report</div>
+      <div class="report-title">Portfolio Health Report</div>
+      <div class="report-meta">Audience: Mike, Tim when relevant — Cadence: Weekly — Format: Executive view via Claude</div>
+      <div class="report-body">The roll-up. Both platforms. Six domains. Green, amber, red. What Mike needs to walk into any conversation and know the state of the product organization without asking six people. Filterable by domain, by platform, by impact. Mike goes deep or stays high depending on the week.</div>
+    </div>
+  </div>
+
+  <div class="maxim fade-in">
+    <div class="maxim-text">The program manager is the editor. Claude is the formatter. The portfolio is the author.</div>
+    <div class="maxim-sub">Monday export → Claude → published report. No heroics. No Sunday night scramble. No one person holding it together by force of will.</div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section id="principles">
+  <div class="section-eyebrow">Operating Principles</div>
+  <h2 class="section-title fade-in">The anchors that govern how we work when things get hard.</h2>
+  <p class="section-intro fade-in">Rules tell you what to do in situations someone anticipated. Principles tell you what to do in situations nobody anticipated. When the model doesn't cover something, return to these.</p>
+
+  <div class="principles-grid stagger">
+    <div class="principle-card">
+      <div class="principle-num">01</div>
+      <div class="principle-title">Anchor once. Align often.</div>
+      <div class="principle-body">Set the direction clearly and don't relitigate it every week. But don't assume alignment holds just because it was established. Alignment requires continuous tending — not a one-time agreement.</div>
+      <div class="principle-practice"><strong>In practice:</strong> The canvas captures the anchor. The weekly cadence tends the alignment. When something feels off, check the anchor before assuming the work has drifted.</div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">02</div>
+      <div class="principle-title">Inspect, don't approve.</div>
+      <div class="principle-body">The program office creates visibility — not permission. We are not a gate that work passes through before it can move. We are the function that makes sure the right people can see what's happening.</div>
+      <div class="principle-practice"><strong>In practice:</strong> When a program manager reviews a canvas, they are not approving it. The posture is always observational — never gatekeeping.</div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">03</div>
+      <div class="principle-title">Standards over process.</div>
+      <div class="principle-body">A process can be skipped. A standard is a decision. If something deviates from a standard, that deviation requires a conscious choice and a named reason — not just an exception that quietly accumulates.</div>
+      <div class="principle-practice"><strong>In practice:</strong> When a PM says "we don't need a canvas for this one" — that's a deviation from the standard, not a process skip. The answer might be fine. The deviation just has to be conscious.</div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">04</div>
+      <div class="principle-title">Accountability stays with the owner — even when execution is distributed.</div>
+      <div class="principle-body">The program office extends the owner's reach. It does not absorb the owner's accountability. No matter how much coordination the program manager is holding, the outcome belongs to the PM.</div>
+      <div class="principle-practice"><strong>In practice:</strong> When something goes wrong, the program office does not carry the accountability. When something goes right, the PM gets the credit. The program manager made it possible. The owner made it happen.</div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">05</div>
+      <div class="principle-title">Clarity over completeness.</div>
+      <div class="principle-body">A clear picture that's incomplete beats a complete picture no one trusts. The program office does not wait for perfect information before surfacing what it sees.</div>
+      <div class="principle-practice"><strong>In practice:</strong> A puzzle piece with minimum viable context — acceptable. One that stays at minimum viable context for six weeks with no forward movement — that's an amber signal.</div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">06</div>
+      <div class="principle-title">Progress over perfection — not at the cost of clarity.</div>
+      <div class="principle-body">Move fast. But speed is not an excuse for ambiguity. Unclear ownership, undefined scope, and undocumented decisions are debts that come due at the worst possible moment.</div>
+      <div class="principle-practice"><strong>In practice:</strong> When moving fast, ask: is this moving fast with clarity or moving fast with ambiguity? The first is progress. The second is a problem that hasn't surfaced yet.</div>
+    </div>
+    <div class="principle-card" style="grid-column: 1 / -1;">
+      <div class="principle-num">07</div>
+      <div class="principle-title">The program office earns its position.</div>
+      <div class="principle-body">This model does not work because it exists. It works because the program managers show up prepared, hold the picture, and make the org's world more manageable — not more complicated. Trust is built through usefulness, honesty, and consistency. It is not granted by org chart position.</div>
+      <div class="principle-practice"><strong>In practice:</strong> The portfolio is current. The RAIDD board has no orphaned items. The health report lands without scrambling. The program manager knows the work without being told. That's what earning the position looks like week over week.</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-mark">Quest Program Office Overview — v0.6</div>
+    <div class="footer-date">Strategy → Execution → Outcomes — April 2026</div>
+  </div>
+  <div class="footer-date">Six domains. Six owners. One program office.</div>
+</footer>
+
+<script>
+  // Domain toggle
+  function toggleDomain(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('expanded');
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in, .stagger').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
